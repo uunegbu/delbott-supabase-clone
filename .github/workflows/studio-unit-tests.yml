@@ -5,7 +5,7 @@ name: Studio Unit Tests & Build Check
 
 on:
   push:
-    branches: [master, studio]
+    branches: [master, studio, develop]
     paths:
       - 'apps/studio/**'
       - 'packages/common/sentry.ts'
@@ -14,7 +14,7 @@ on:
       - 'packages/ui-patterns/**'
       - 'pnpm-lock.yaml'
   pull_request:
-    branches: [master, studio]
+    branches: [master, studio, develop]
 
 # Cancel old builds on new commit for same workflow + branch/PR
 concurrency:

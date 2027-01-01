@@ -13,6 +13,7 @@ tests
 
 **/.next
 .vercel
+**/.env
 **/.env.*
 
 .dockerignore
