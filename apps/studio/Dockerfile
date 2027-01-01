@@ -5,7 +5,7 @@
 #                 --build-arg NEXT_PUBLIC_SITE_URL=https://studio.example.com \
 #                 --build-arg NEXT_PUBLIC_GOTRUE_URL=https://api.example.com/auth/v1 \
 #                 --build-arg NEXT_PUBLIC_SUPABASE_URL=https://api.example.com \
-#                 --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable-key>
+#                 --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
 # Run:          docker run -p 3000:3000 supabase/studio
 # Deploy:       docker push supabase/studio:latest
 # Clean build:
