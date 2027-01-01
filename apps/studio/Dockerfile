@@ -61,8 +61,8 @@ RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter studio run build
 # package.json is copied so the shim runs as ESM.
 RUN mkdir -p /srv/apps/studio && \
   cp -a apps/studio/.output /srv/apps/studio/.output && \
-  cp apps/studio/package.json apps/studio/.env /srv/apps/studio/ && \
-  printf "process.loadEnvFile(new URL('.env', import.meta.url))\nawait import('./.output/server/index.mjs')\n" > /srv/apps/studio/server.js
+  cp apps/studio/package.json /srv/apps/studio/ && \
+  printf "await import('./.output/server/index.mjs')\n" > /srv/apps/studio/server.js
 
 # Copy only compiled code and dependencies
 FROM base AS production
