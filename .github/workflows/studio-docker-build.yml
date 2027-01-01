@@ -39,4 +39,9 @@ jobs:
               - '.github/workflows/studio-e2e-test.yml'
       - name: Build
         if: steps.filter.outputs.studio == 'true'
-        run: docker build . -f apps/studio/Dockerfile --target production -t supabase-studio:local --build-arg NEXT_PUBLIC_STUDIO_AUTH_MODE=supabase --no-cache
+        run: docker build . -f apps/studio/Dockerfile --target production -t supabase-studio:local --no-cache \
+          --build-arg NEXT_PUBLIC_STUDIO_AUTH_MODE=supabase \
+          --build-arg NEXT_PUBLIC_SITE_URL=https://studio.example.test \
+          --build-arg NEXT_PUBLIC_GOTRUE_URL=http://127.0.0.1:54321/auth/v1 \
+          --build-arg NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 \
+          --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=ci-placeholder-public-anon-key
